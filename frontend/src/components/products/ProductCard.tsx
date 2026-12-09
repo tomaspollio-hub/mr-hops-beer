@@ -9,7 +9,7 @@ const CATEGORY_ACCENT: Record<string, string> = {
   pet:       'border-hops-gold',
   pack:      'border-hops-yellow',
   accesorio: 'border-hops-muted',
-  barril:    'border-orange-500',
+  barril:    'border-hops-gold-dark',
 }
 
 export default function ProductCard({ product }: { product: Product }) {
@@ -37,12 +37,12 @@ export default function ProductCard({ product }: { product: Product }) {
           />
         ) : (
           <div className="w-full h-56 bg-hops-raised flex items-center justify-center">
-            <Package size={48} className="text-hops-subtle opacity-60" />
+            <Package size={48} aria-hidden="true" className="text-hops-subtle opacity-60" />
           </div>
         )}
 
         {product.compare_price && product.compare_price > product.price && (
-          <span className="absolute top-3 left-3 text-[10px] font-bold bg-hops-error text-white px-2 py-0.5 rounded uppercase tracking-wider">
+          <span className="absolute top-3 left-3 text-[11px] font-bold bg-hops-error text-hops-black px-2 py-0.5 rounded uppercase tracking-wider">
             Oferta
           </span>
         )}
@@ -76,6 +76,7 @@ export default function ProductCard({ product }: { product: Product }) {
           {product.stock > 0 ? (
             <button
               onClick={() => addItem(product)}
+              aria-label={`Agregar ${product.name} al carrito`}
               className="flex items-center gap-2 bg-hops-green text-hops-black font-bold uppercase tracking-wider py-2.5 px-4 text-xs rounded hover:bg-hops-green-light active:scale-[0.97] transition-all duration-150 min-h-[44px]"
             >
               <ShoppingCart size={14} />

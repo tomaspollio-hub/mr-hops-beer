@@ -4,6 +4,7 @@ import ProductCard from '@/components/products/ProductCard'
 import Spinner from '@/components/ui/Spinner'
 import { useProducts } from '@/hooks/useProducts'
 import { useReveal } from '@/hooks/useReveal'
+import { usePageTitle } from '@/hooks/usePageTitle'
 
 const CATEGORIES = [
   { slug: 'lata',      label: 'Latas',       num: '01', desc: '473 cm³ · Todos los estilos' },
@@ -13,6 +14,7 @@ const CATEGORIES = [
 ]
 
 export default function Home() {
+  usePageTitle()
   const { products, loading } = useProducts()
   const featured = products.filter(p => p.category !== 'barril').slice(0, 4)
 
@@ -31,8 +33,8 @@ export default function Home() {
       >
         {/* Fondo */}
         <div className="absolute inset-0 bg-hops-black" />
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_80%_60%_at_50%_-10%,#7EC82522,transparent)]" />
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_50%_50%_at_80%_80%,#FFD60010,transparent)]" />
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_80%_60%_at_50%_-10%,#64B83122,transparent)]" />
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_50%_50%_at_80%_80%,#F0B80010,transparent)]" />
 
         {/* Tagline top */}
         <div className="absolute top-8 right-6 md:right-16 text-right">
@@ -43,12 +45,11 @@ export default function Home() {
 
         {/* Logo flotante */}
         <div className="absolute top-1/2 right-0 md:right-8 -translate-y-1/2 pointer-events-none hidden md:block">
-          <div className="absolute inset-0 rounded-full bg-hops-green/25 blur-3xl scale-125" />
+          <div className="absolute inset-0 rounded-full bg-hops-green/20 blur-3xl scale-110" />
           <img
-            src="/logo.png"
+            src="/logo-mascota.png"
             alt=""
-            className="relative w-[420px] h-[420px] object-contain opacity-60"
-            style={{ maskImage: 'radial-gradient(ellipse 80% 80% at 50% 50%, black 45%, transparent 80%)' }}
+            className="relative w-[420px] h-[420px] object-contain opacity-90 drop-shadow-[0_0_24px_rgba(100,184,49,0.35)]"
           />
         </div>
 
@@ -76,7 +77,7 @@ export default function Home() {
         </div>
 
         {/* Scroll hint */}
-        <div className="absolute bottom-28 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 opacity-30">
+        <div aria-hidden="true" className="absolute bottom-28 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 opacity-30">
           <div className="w-px h-12 bg-hops-green animate-pulse" />
         </div>
       </section>
@@ -84,7 +85,7 @@ export default function Home() {
       {/* ── CATEGORÍAS ───────────────────────────────────────────────────── */}
       <section
         ref={cats.ref as React.RefObject<HTMLElement>}
-        className={`max-w-6xl mx-auto px-6 md:px-16 pt-28 pb-20 transition-opacity duration-700 ${cats.visible ? 'reveal-up' : 'opacity-0'}`}
+        className={`max-w-6xl mx-auto px-6 md:px-16 pt-28 pb-20 ${cats.visible ? 'reveal-up' : 'reveal-pending'}`}
       >
         <div className="flex items-end justify-between mb-12">
           <h2 className="section-title">Lo que<br />tenemos</h2>
@@ -107,7 +108,7 @@ export default function Home() {
                 </p>
                 <p className="text-hops-muted text-sm mt-2">{cat.desc}</p>
               </div>
-              <ArrowRight size={24} className="text-hops-border group-hover:text-hops-green transition-colors shrink-0" />
+              <ArrowRight size={24} className="text-hops-muted group-hover:text-hops-green transition-colors shrink-0" />
             </Link>
           ))}
         </div>
@@ -116,7 +117,7 @@ export default function Home() {
       {/* ── DESTACADOS ───────────────────────────────────────────────────── */}
       <section
         ref={featured_.ref as React.RefObject<HTMLElement>}
-        className={`max-w-6xl mx-auto px-6 md:px-16 pb-20 transition-opacity duration-700 ${featured_.visible ? 'reveal-up' : 'opacity-0'}`}
+        className={`max-w-6xl mx-auto px-6 md:px-16 pb-20 ${featured_.visible ? 'reveal-up' : 'reveal-pending'}`}
       >
         <div className="flex items-end justify-between mb-10">
           <h2 className="section-title">Destacados</h2>
@@ -139,25 +140,25 @@ export default function Home() {
       {/* ── BARRILES ─────────────────────────────────────────────────────── */}
       <section
         ref={barrel.ref as React.RefObject<HTMLElement>}
-        className={`relative py-28 px-6 md:px-16 overflow-hidden transition-opacity duration-700 ${barrel.visible ? 'reveal-up' : 'opacity-0'}`}
+        className={`relative py-28 px-6 md:px-16 overflow-hidden ${barrel.visible ? 'reveal-up' : 'reveal-pending'}`}
         style={{ clipPath: 'polygon(0 8%, 100% 0, 100% 92%, 0 100%)' }}
       >
         <div className="absolute inset-0 bg-hops-green" />
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_80%_80%_at_80%_50%,#FFD60030,transparent)]" />
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_80%_80%_at_80%_50%,#F0B80030,transparent)]" />
 
         <div className="relative z-10 max-w-6xl mx-auto flex flex-col md:flex-row items-center md:items-end justify-between gap-10">
           <div>
-            <p className="font-display text-hops-black/60 text-lg tracking-widest mb-2 uppercase">Para tus eventos</p>
+            <p className="font-display text-hops-black/80 text-lg tracking-widest mb-2 uppercase">Para tus eventos</p>
             <h2 className="font-display text-[clamp(3.5rem,10vw,8rem)] leading-none text-hops-black uppercase">
               Alquilá<br />tu barril
             </h2>
-            <p className="text-hops-black/70 mt-4 max-w-md text-lg">
+            <p className="text-hops-black/80 mt-4 max-w-md text-lg">
               10, 20 y 30 litros. Con o sin chopera. Reservá online y retirá en fábrica.
             </p>
           </div>
           <Link
             to="/barriles"
-            className="shrink-0 bg-hops-black text-hops-green font-bold uppercase tracking-widest px-8 py-4 text-lg hover:bg-hops-yellow hover:text-hops-black transition-colors duration-200 flex items-center gap-3"
+            className="shrink-0 bg-hops-black text-hops-green font-bold uppercase tracking-widest px-8 py-4 text-lg hover:bg-hops-yellow hover:text-hops-black focus-visible:outline-hops-black transition-colors duration-200 flex items-center gap-3"
           >
             Ver disponibilidad <ArrowRight size={20} />
           </Link>
@@ -167,7 +168,7 @@ export default function Home() {
       {/* ── FILOSOFÍA ────────────────────────────────────────────────────── */}
       <section
         ref={phil.ref as React.RefObject<HTMLElement>}
-        className={`max-w-6xl mx-auto px-6 md:px-16 py-28 transition-opacity duration-700 ${phil.visible ? 'reveal-up' : 'opacity-0'}`}
+        className={`max-w-6xl mx-auto px-6 md:px-16 py-28 ${phil.visible ? 'reveal-up' : 'reveal-pending'}`}
       >
         <div className="grid grid-cols-1 md:grid-cols-3 gap-px bg-hops-border">
           {[

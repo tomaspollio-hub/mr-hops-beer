@@ -2,8 +2,10 @@ import { useState } from 'react'
 import { useNavigate, Link } from 'react-router-dom'
 import { useAuth } from '@/hooks/useAuth'
 import { AlertCircle } from 'lucide-react'
+import { usePageTitle } from '@/hooks/usePageTitle'
 
 export default function Register() {
+  usePageTitle('Crear cuenta')
   const { register, loading, error } = useAuth()
   const navigate = useNavigate()
   const [name,     setName]     = useState('')
@@ -33,10 +35,11 @@ export default function Register() {
 
         <form onSubmit={handleSubmit} className="card space-y-4">
           <div>
-            <label className="block text-xs text-hops-muted uppercase tracking-widest mb-1.5">
+            <label htmlFor="register-nombre" className="block text-xs text-hops-muted uppercase tracking-widest mb-1.5">
               Nombre <span className="text-hops-error">*</span>
             </label>
             <input
+              id="register-nombre"
               value={name}
               onChange={e => setName(e.target.value)}
               required
@@ -46,10 +49,11 @@ export default function Register() {
             />
           </div>
           <div>
-            <label className="block text-xs text-hops-muted uppercase tracking-widest mb-1.5">
+            <label htmlFor="register-email" className="block text-xs text-hops-muted uppercase tracking-widest mb-1.5">
               Email <span className="text-hops-error">*</span>
             </label>
             <input
+              id="register-email"
               type="email"
               value={email}
               onChange={e => setEmail(e.target.value)}
@@ -60,10 +64,11 @@ export default function Register() {
             />
           </div>
           <div>
-            <label className="block text-xs text-hops-muted uppercase tracking-widest mb-1.5">
+            <label htmlFor="register-whatsapp" className="block text-xs text-hops-muted uppercase tracking-widest mb-1.5">
               WhatsApp
             </label>
             <input
+              id="register-whatsapp"
               value={phone}
               onChange={e => setPhone(e.target.value)}
               className="input-field"
@@ -72,10 +77,11 @@ export default function Register() {
             />
           </div>
           <div>
-            <label className="block text-xs text-hops-muted uppercase tracking-widest mb-1.5">
+            <label htmlFor="register-contrasena" className="block text-xs text-hops-muted uppercase tracking-widest mb-1.5">
               Contraseña <span className="text-hops-error">*</span>
             </label>
             <input
+              id="register-contrasena"
               type="password"
               value={password}
               onChange={e => setPassword(e.target.value)}

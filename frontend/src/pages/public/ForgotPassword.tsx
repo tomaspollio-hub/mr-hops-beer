@@ -1,8 +1,10 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { api } from '@/lib/api'
+import { usePageTitle } from '@/hooks/usePageTitle'
 
 export default function ForgotPassword() {
+  usePageTitle('Recuperar contraseña')
   const [email, setEmail] = useState('')
   const [loading, setLoading] = useState(false)
   const [sent, setSent] = useState(false)
@@ -43,8 +45,9 @@ export default function ForgotPassword() {
       ) : (
         <form onSubmit={handleSubmit} className="card space-y-4">
           <div>
-            <label className="block text-xs text-hops-muted uppercase tracking-wider mb-1">Email</label>
+            <label htmlFor="forgot-password-email" className="block text-xs text-hops-muted uppercase tracking-wider mb-1">Email</label>
             <input
+              id="forgot-password-email"
               type="email"
               value={email}
               onChange={e => setEmail(e.target.value)}
@@ -54,7 +57,7 @@ export default function ForgotPassword() {
             />
           </div>
 
-          {error && <p className="text-red-400 text-sm">{error}</p>}
+          {error && <p className="text-hops-error text-sm">{error}</p>}
 
           <button type="submit" disabled={loading} className="btn-primary w-full disabled:opacity-50">
             {loading ? 'Enviando...' : 'Enviar enlace'}

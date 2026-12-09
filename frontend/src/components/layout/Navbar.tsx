@@ -56,9 +56,9 @@ export default function Navbar() {
           className="flex items-center gap-2.5 font-display text-xl uppercase tracking-wider text-hops-green hover:text-hops-green-light transition-colors"
         >
           <img
-            src="/logo.png"
-            alt="Mr. Hops"
-            className="w-9 h-9 rounded-full object-cover border-2 border-hops-green/30"
+            src="/logo-mascota.png"
+            alt=""
+            className="w-9 h-9 object-contain"
           />
           Mr. Hops
         </Link>
@@ -89,11 +89,13 @@ export default function Navbar() {
           {/* Cart */}
           <Link
             to="/carrito"
+            aria-label={itemCount > 0 ? `Carrito, ${itemCount} producto${itemCount !== 1 ? 's' : ''}` : 'Carrito vacío'}
             className="relative p-2 text-hops-muted hover:text-hops-white transition-colors rounded-lg hover:bg-hops-raised"
           >
-            <ShoppingCart size={21} />
+            <ShoppingCart size={21} aria-hidden="true" />
             {itemCount > 0 && (
               <span
+                aria-hidden="true"
                 className={cn(
                   'absolute -top-0.5 -right-0.5 bg-hops-green text-hops-black text-[10px] font-bold w-5 h-5 rounded-full flex items-center justify-center leading-none',
                   badgeAnim && 'badge-pop',

@@ -3,8 +3,10 @@ import { Link } from 'react-router-dom'
 import { Trash2, Plus, Minus, ArrowRight, ShoppingBag } from 'lucide-react'
 import { useCartStore } from '@/store/cartStore'
 import { formatARS } from '@/lib/utils'
+import { usePageTitle } from '@/hooks/usePageTitle'
 
 export default function Cart() {
+  usePageTitle('Carrito')
   const { items, updateQuantity, removeItem, total } = useCartStore()
   const [removing, setRemoving] = useState<string | null>(null)
 

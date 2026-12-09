@@ -1,8 +1,11 @@
+import { usePageTitle } from '@/hooks/usePageTitle'
+
 export default function AgeBlocked() {
+  usePageTitle('Acceso restringido')
   return (
     <div className="min-h-screen bg-hops-black flex items-center justify-center px-4">
       <div className="text-center max-w-sm">
-        <div className="w-24 h-24 mx-auto mb-6 bg-red-500/10 border border-red-500/30 rounded-full flex items-center justify-center">
+        <div className="w-24 h-24 mx-auto mb-6 bg-hops-error/10 border border-hops-error/30 rounded-full flex items-center justify-center">
           <span className="text-4xl">🚫</span>
         </div>
 

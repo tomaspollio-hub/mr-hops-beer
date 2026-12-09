@@ -36,7 +36,7 @@ export default function AdminLayout() {
           to="/"
           className="flex items-center gap-2.5 px-4 py-5 border-b border-hops-border hover:bg-hops-raised transition-colors"
         >
-          <img src="/logo.png" alt="Mr. Hops" className="w-7 h-7 rounded-full object-cover border border-hops-green/30" />
+          <img src="/logo-mascota.png" alt="" className="w-7 h-7 object-contain" />
           <span className="font-display text-base text-hops-green uppercase tracking-wider">Mr. Hops</span>
         </Link>
 
@@ -93,7 +93,7 @@ export default function AdminLayout() {
         {/* Mobile top bar */}
         <header className="md:hidden bg-hops-dark border-b border-hops-border px-4 h-14 flex items-center justify-between">
           <div className="flex items-center gap-2">
-            <img src="/logo.png" alt="Mr. Hops" className="w-7 h-7 rounded-full object-cover border border-hops-green/30" />
+            <img src="/logo-mascota.png" alt="" className="w-7 h-7 object-contain" />
             <span className="font-display text-hops-green uppercase tracking-wider text-sm">Admin</span>
           </div>
           <button
