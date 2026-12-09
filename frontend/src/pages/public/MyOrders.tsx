@@ -7,8 +7,10 @@ import { formatARS, formatDate, ORDER_STATUS_LABEL, ORDER_STATUS_COLOR } from '@
 import { type Order } from '@/types'
 import Badge from '@/components/ui/Badge'
 import Spinner from '@/components/ui/Spinner'
+import { usePageTitle } from '@/hooks/usePageTitle'
 
 export default function MyOrders() {
+  usePageTitle('Mis pedidos')
   const { isAuthenticated } = useAuthStore()
   const navigate = useNavigate()
   const [orders,  setOrders]  = useState<Order[]>([])

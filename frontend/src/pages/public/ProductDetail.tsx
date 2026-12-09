@@ -5,6 +5,7 @@ import Spinner from '@/components/ui/Spinner'
 import { useProduct } from '@/hooks/useProducts'
 import { useCartStore } from '@/store/cartStore'
 import { formatARS } from '@/lib/utils'
+import { usePageTitle } from '@/hooks/usePageTitle'
 
 const CATEGORY_LABEL: Record<string, string> = {
   lata: 'Lata', pet: 'PET 1L', pack: 'Pack', barril: 'Barril', accesorio: 'Accesorio',
@@ -13,6 +14,7 @@ const CATEGORY_LABEL: Record<string, string> = {
 export default function ProductDetail() {
   const { id }      = useParams<{ id: string }>()
   const { product, loading, error } = useProduct(id!)
+  usePageTitle(product?.name)
   const addItem     = useCartStore(s => s.addItem)
   const [qty, setQty]     = useState(1)
   const [added, setAdded] = useState(false)

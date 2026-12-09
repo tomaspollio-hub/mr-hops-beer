@@ -4,6 +4,7 @@ import { CheckCircle, MessageCircle } from 'lucide-react'
 import { api } from '@/lib/api'
 import { buildWhatsAppUrl, orderWhatsAppMessage } from '@/lib/utils'
 import Spinner from '@/components/ui/Spinner'
+import { usePageTitle } from '@/hooks/usePageTitle'
 
 const WA_NUMBER = import.meta.env.VITE_WHATSAPP_NUMBER ?? '5491100000000'
 
@@ -15,6 +16,7 @@ interface OrderData {
 }
 
 export default function OrderConfirmation() {
+  usePageTitle('Pedido confirmado')
   const { id } = useParams<{ id: string }>()
   const [order, setOrder] = useState<OrderData | null>(null)
   const [loading, setLoading] = useState(true)

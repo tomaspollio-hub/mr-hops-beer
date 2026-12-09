@@ -3,8 +3,10 @@ import { useNavigate, Link } from 'react-router-dom'
 import { useAuth } from '@/hooks/useAuth'
 import { useGoogleAuth } from '@/hooks/useGoogleAuth'
 import { AlertCircle } from 'lucide-react'
+import { usePageTitle } from '@/hooks/usePageTitle'
 
 export default function Login() {
+  usePageTitle('Ingresar')
   const { login, loading, error } = useAuth()
   const { loginWithGoogle } = useGoogleAuth()
   const navigate = useNavigate()
@@ -79,10 +81,11 @@ export default function Login() {
           {/* Email / Password form */}
           <form onSubmit={handleSubmit} className="space-y-4">
             <div>
-              <label className="block text-xs text-hops-muted uppercase tracking-widest mb-1.5">
+              <label htmlFor="login-email" className="block text-xs text-hops-muted uppercase tracking-widest mb-1.5">
                 Email
               </label>
               <input
+                id="login-email"
                 type="email"
                 value={email}
                 onChange={e => setEmail(e.target.value)}
@@ -93,10 +96,11 @@ export default function Login() {
               />
             </div>
             <div>
-              <label className="block text-xs text-hops-muted uppercase tracking-widest mb-1.5">
+              <label htmlFor="login-contrasena" className="block text-xs text-hops-muted uppercase tracking-widest mb-1.5">
                 Contraseña
               </label>
               <input
+                id="login-contrasena"
                 type="password"
                 value={password}
                 onChange={e => setPassword(e.target.value)}

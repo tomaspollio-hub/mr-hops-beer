@@ -3,8 +3,10 @@ import { useAuthStore } from '@/store/authStore'
 import { api } from '@/lib/api'
 import { useNavigate } from 'react-router-dom'
 import { CheckCircle2, AlertCircle } from 'lucide-react'
+import { usePageTitle } from '@/hooks/usePageTitle'
 
 export default function Profile() {
+  usePageTitle('Mi perfil')
   const { user, setAuth, token } = useAuthStore()
   const navigate = useNavigate()
   const [name,    setName]    = useState('')
@@ -41,8 +43,9 @@ export default function Profile() {
 
       <form onSubmit={handleSubmit} className="card space-y-4">
         <div>
-          <label className="block text-xs text-hops-muted uppercase tracking-widest mb-1.5">Nombre</label>
+          <label htmlFor="profile-nombre" className="block text-xs text-hops-muted uppercase tracking-widest mb-1.5">Nombre</label>
           <input
+            id="profile-nombre"
             type="text"
             value={name}
             onChange={e => setName(e.target.value)}
@@ -52,8 +55,9 @@ export default function Profile() {
           />
         </div>
         <div>
-          <label className="block text-xs text-hops-muted uppercase tracking-widest mb-1.5">Teléfono / WhatsApp</label>
+          <label htmlFor="profile-telefono-whatsapp" className="block text-xs text-hops-muted uppercase tracking-widest mb-1.5">Teléfono / WhatsApp</label>
           <input
+            id="profile-telefono-whatsapp"
             type="tel"
             value={phone}
             onChange={e => setPhone(e.target.value)}
@@ -62,8 +66,9 @@ export default function Profile() {
           />
         </div>
         <div>
-          <label className="block text-xs text-hops-muted uppercase tracking-widest mb-1.5">Email</label>
+          <label htmlFor="profile-email" className="block text-xs text-hops-muted uppercase tracking-widest mb-1.5">Email</label>
           <input
+            id="profile-email"
             type="email"
             value={user?.email ?? ''}
             disabled

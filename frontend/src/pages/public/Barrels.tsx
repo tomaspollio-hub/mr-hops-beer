@@ -7,6 +7,7 @@ import { api } from '@/lib/api'
 import { formatARS } from '@/lib/utils'
 import { type BarrelVariant, type Product } from '@/types'
 import Spinner from '@/components/ui/Spinner'
+import { usePageTitle } from '@/hooks/usePageTitle'
 
 interface BarrelProduct extends Product {
   variants: BarrelVariant[]
@@ -72,6 +73,7 @@ function StepHeader({ num, label, done, locked }: { num: number; label: string; 
 }
 
 export default function Barrels() {
+  usePageTitle('Alquiler de barriles')
   const navigate = useNavigate()
   const [barrels,     setBarrels]     = useState<BarrelProduct[]>([])
   const [accessories, setAccessories] = useState<AccessoryProduct[]>([])
@@ -194,8 +196,8 @@ export default function Barrels() {
 
       <form onSubmit={handleSubmit} className="grid grid-cols-1 lg:grid-cols-3 gap-6">
 
-        {/* Resumen */}
-        <div className="order-first lg:col-start-3 lg:row-start-1">
+        {/* Resumen — después de los pasos en mobile, columna lateral en desktop */}
+        <div className="order-last lg:col-start-3 lg:row-start-1">
           <div className="card sticky top-24">
             <h2 className="font-bold uppercase tracking-wider text-hops-white mb-4 text-sm">Resumen</h2>
 
@@ -245,7 +247,7 @@ export default function Barrels() {
             <button
               type="submit"
               disabled={!step1Done || !step2Done || submitting}
-              className="btn-gold w-full"
+              className="btn-primary w-full"
             >
               {submitting
                 ? <><Loader2 size={16} className="animate-spin mr-1.5" /> Enviando...</>
@@ -260,7 +262,7 @@ export default function Barrels() {
         </div>
 
         {/* Pasos */}
-        <div className="order-last lg:col-start-1 lg:col-span-2 lg:row-start-1 space-y-4">
+        <div className="order-first lg:col-start-1 lg:col-span-2 lg:row-start-1 space-y-4">
 
           {/* ── PASO 1: Fechas ── */}
           <div className="card">
@@ -294,7 +296,7 @@ export default function Barrels() {
                   type="button"
                   onClick={() => handleDayClick(day)}
                   disabled={isBefore(day, today)}
-                  className={`flex items-center justify-center min-h-[36px] sm:min-h-[44px] text-sm font-medium transition-all duration-100 ${dayClass(day)}`}
+                  className={`flex items-center justify-center min-h-[44px] text-sm font-medium transition-all duration-100 ${dayClass(day)}`}
                   aria-label={format(day, 'd MMMM', { locale: es })}
                 >
                   {day.getDate()}
@@ -374,15 +376,21 @@ export default function Barrels() {
                 <div className="space-y-3">
                   {accessories.map(acc => (
                     <label key={acc.id} className="flex items-center gap-3 cursor-pointer group py-1">
+                      <input
+                        type="checkbox"
+                        className="sr-only peer"
+                        checked={acc.selected}
+                        onChange={() => toggleAccessory(acc.id)}
+                      />
                       <div
-                        onClick={() => toggleAccessory(acc.id)}
-                        className={`w-5 h-5 rounded flex items-center justify-center border transition-all shrink-0 cursor-pointer ${
+                        aria-hidden="true"
+                        className={`w-5 h-5 rounded flex items-center justify-center border transition-all shrink-0 cursor-pointer peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-hops-green ${
                           acc.selected ? 'bg-hops-green border-hops-green' : 'border-hops-border hover:border-hops-green/50'
                         }`}
                       >
                         {acc.selected && <Check size={11} className="text-hops-black" />}
                       </div>
-                      <span onClick={() => toggleAccessory(acc.id)} className="flex-1 text-sm text-hops-white group-hover:text-hops-green transition-colors cursor-pointer">
+                      <span className="flex-1 text-sm text-hops-white group-hover:text-hops-green transition-colors cursor-pointer">
                         {acc.name}
                       </span>
                       <span className="text-hops-gold font-bold text-sm">{formatARS(acc.price)}</span>
@@ -406,24 +414,24 @@ export default function Barrels() {
               <>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4">
                   <div>
-                    <label className="block text-xs text-hops-muted uppercase tracking-widest mb-1.5">Nombre <span className="text-hops-error">*</span></label>
-                    <input value={guestName} onChange={e => setGuestName(e.target.value)} required className="input-field" placeholder="Tu nombre" />
+                    <label htmlFor="barrels-nombre" className="block text-xs text-hops-muted uppercase tracking-widest mb-1.5">Nombre <span className="text-hops-error">*</span></label>
+                    <input id="barrels-nombre" value={guestName} onChange={e => setGuestName(e.target.value)} required className="input-field" placeholder="Tu nombre" />
                   </div>
                   <div>
-                    <label className="block text-xs text-hops-muted uppercase tracking-widest mb-1.5">Email <span className="text-hops-error">*</span></label>
-                    <input type="email" value={guestEmail} onChange={e => setGuestEmail(e.target.value)} required className="input-field" placeholder="tu@email.com" />
+                    <label htmlFor="barrels-email" className="block text-xs text-hops-muted uppercase tracking-widest mb-1.5">Email <span className="text-hops-error">*</span></label>
+                    <input id="barrels-email" type="email" value={guestEmail} onChange={e => setGuestEmail(e.target.value)} required className="input-field" placeholder="tu@email.com" />
                   </div>
                   <div>
-                    <label className="block text-xs text-hops-muted uppercase tracking-widest mb-1.5">WhatsApp</label>
-                    <input value={guestPhone} onChange={e => setGuestPhone(e.target.value)} className="input-field" placeholder="11 1234-5678" />
+                    <label htmlFor="barrels-whatsapp" className="block text-xs text-hops-muted uppercase tracking-widest mb-1.5">WhatsApp</label>
+                    <input id="barrels-whatsapp" value={guestPhone} onChange={e => setGuestPhone(e.target.value)} className="input-field" placeholder="11 1234-5678" />
                   </div>
                 </div>
 
                 <div className="mb-4">
-                  <label className="block text-xs text-hops-muted uppercase tracking-widest mb-2">Entrega</label>
-                  <div className="flex gap-3">
+                  <p id="barrels-entrega" className="block text-xs text-hops-muted uppercase tracking-widest mb-2">Entrega</p>
+                  <div className="flex gap-3" role="group" aria-labelledby="barrels-entrega">
                     {(['pickup', 'delivery'] as const).map(t => (
-                      <button key={t} type="button" onClick={() => setDeliveryType(t)}
+                      <button key={t} type="button" onClick={() => setDeliveryType(t)} aria-pressed={deliveryType === t}
                         className={`flex-1 py-3 border rounded-lg text-sm font-bold uppercase tracking-wider transition-all duration-150 ${
                           deliveryType === t
                             ? 'border-hops-green bg-hops-green/10 text-hops-green'
@@ -437,16 +445,16 @@ export default function Barrels() {
 
                 {deliveryType === 'delivery' && (
                   <div className="mb-4">
-                    <label className="block text-xs text-hops-muted uppercase tracking-widest mb-1.5">Dirección <span className="text-hops-error">*</span></label>
-                    <input value={address} onChange={e => setAddress(e.target.value)} className="input-field" placeholder="Calle 123, Localidad" />
+                    <label htmlFor="barrels-direccion" className="block text-xs text-hops-muted uppercase tracking-widest mb-1.5">Dirección <span className="text-hops-error">*</span></label>
+                    <input id="barrels-direccion" value={address} onChange={e => setAddress(e.target.value)} className="input-field" placeholder="Calle 123, Localidad" />
                   </div>
                 )}
 
                 <div>
-                  <label className="block text-xs text-hops-muted uppercase tracking-widest mb-1.5">
+                  <label htmlFor="barrels-notas" className="block text-xs text-hops-muted uppercase tracking-widest mb-1.5">
                     Notas <span className="text-hops-subtle font-normal normal-case tracking-normal">(opcional)</span>
                   </label>
-                  <textarea value={notes} onChange={e => setNotes(e.target.value)} rows={2} className="input-field resize-none" placeholder="Notas adicionales..." />
+                  <textarea id="barrels-notas" value={notes} onChange={e => setNotes(e.target.value)} rows={2} className="input-field resize-none" placeholder="Notas adicionales..." />
                 </div>
               </>
             )}

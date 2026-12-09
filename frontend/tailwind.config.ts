@@ -21,7 +21,7 @@ export default {
           yellow:        '#F0B800',
           white:         '#EDEDF2',
           muted:         '#8A8A98',
-          subtle:        '#56566A',
+          subtle:        '#828294', // ≥4.5:1 sobre black, dark y card (WCAG AA)
           error:         '#E5484D',
           success:       '#30BD71',
         },

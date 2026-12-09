@@ -1,4 +1,7 @@
+import { usePageTitle } from '@/hooks/usePageTitle'
+
 export default function ReturnsPolicy() {
+  usePageTitle('Devoluciones')
   return (
     <div className="max-w-3xl mx-auto px-6 py-16">
       <p className="text-xs font-bold uppercase tracking-widest text-hops-green mb-2">Información legal</p>

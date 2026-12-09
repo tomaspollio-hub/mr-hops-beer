@@ -1,8 +1,10 @@
 import { useState } from 'react'
 import { useSearchParams, useNavigate, Link } from 'react-router-dom'
 import { api } from '@/lib/api'
+import { usePageTitle } from '@/hooks/usePageTitle'
 
 export default function ResetPassword() {
+  usePageTitle('Nueva contraseña')
   const [params] = useSearchParams()
   const token = params.get('token') ?? ''
   const navigate = useNavigate()
@@ -37,7 +39,7 @@ export default function ResetPassword() {
   if (!token) {
     return (
       <div className="max-w-md mx-auto px-4 py-20 text-center">
-        <p className="text-red-400 mb-4">Enlace inválido o expirado.</p>
+        <p className="text-hops-error mb-4">Enlace inválido o expirado.</p>
         <Link to="/recuperar-contrasena" className="text-hops-green hover:underline text-sm">
           Solicitar nuevo enlace
         </Link>
@@ -52,8 +54,9 @@ export default function ResetPassword() {
 
       <form onSubmit={handleSubmit} className="card space-y-4">
         <div>
-          <label className="block text-xs text-hops-muted uppercase tracking-wider mb-1">Nueva contraseña</label>
+          <label htmlFor="reset-password-nueva-contrasena" className="block text-xs text-hops-muted uppercase tracking-wider mb-1">Nueva contraseña</label>
           <input
+            id="reset-password-nueva-contrasena"
             type="password"
             value={password}
             onChange={e => setPassword(e.target.value)}
@@ -65,8 +68,9 @@ export default function ResetPassword() {
         </div>
 
         <div>
-          <label className="block text-xs text-hops-muted uppercase tracking-wider mb-1">Confirmar contraseña</label>
+          <label htmlFor="reset-password-confirmar-contrasena" className="block text-xs text-hops-muted uppercase tracking-wider mb-1">Confirmar contraseña</label>
           <input
+            id="reset-password-confirmar-contrasena"
             type="password"
             value={confirm}
             onChange={e => setConfirm(e.target.value)}
@@ -77,7 +81,7 @@ export default function ResetPassword() {
           />
         </div>
 
-        {error && <p className="text-red-400 text-sm">{error}</p>}
+        {error && <p className="text-hops-error text-sm">{error}</p>}
 
         <button type="submit" disabled={loading} className="btn-primary w-full disabled:opacity-50">
           {loading ? 'Guardando...' : 'Guardar nueva contraseña'}

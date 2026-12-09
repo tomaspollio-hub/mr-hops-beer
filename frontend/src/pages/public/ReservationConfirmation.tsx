@@ -1,10 +1,12 @@
 import { useParams, Link } from 'react-router-dom'
 import { CheckCircle, MessageCircle } from 'lucide-react'
 import { buildWhatsAppUrl, reservationWhatsAppMessage } from '@/lib/utils'
+import { usePageTitle } from '@/hooks/usePageTitle'
 
 const WA_NUMBER = import.meta.env.VITE_WHATSAPP_NUMBER ?? '5491100000000'
 
 export default function ReservationConfirmation() {
+  usePageTitle('Reserva confirmada')
   const { id } = useParams<{ id: string }>()
   const reservationNumber = `MH-R-${id?.slice(0, 4).toUpperCase() ?? '0001'}`
 
@@ -38,7 +40,7 @@ export default function ReservationConfirmation() {
         href={buildWhatsAppUrl(WA_NUMBER, reservationWhatsAppMessage(reservationNumber))}
         target="_blank"
         rel="noopener noreferrer"
-        className="btn-gold inline-flex items-center justify-center gap-2 mb-4"
+        className="btn-primary inline-flex items-center justify-center gap-2 mb-4"
       >
         <MessageCircle size={20} />
         Contactar por WhatsApp

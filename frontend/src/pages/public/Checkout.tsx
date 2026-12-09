@@ -5,10 +5,12 @@ import { useCartStore } from '@/store/cartStore'
 import { useAuthStore } from '@/store/authStore'
 import { api } from '@/lib/api'
 import { formatARS } from '@/lib/utils'
+import { usePageTitle } from '@/hooks/usePageTitle'
 
 const STEPS = ['Tus datos', 'Entrega', 'Confirmar']
 
 export default function Checkout() {
+  usePageTitle('Finalizar compra')
   const navigate = useNavigate()
   const { items, total, clearCart } = useCartStore()
   const { user } = useAuthStore()
@@ -129,10 +131,11 @@ export default function Checkout() {
             </h2>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
-                <label className="block text-xs text-hops-muted uppercase tracking-widest mb-1.5">
+                <label htmlFor="checkout-nombre" className="block text-xs text-hops-muted uppercase tracking-widest mb-1.5">
                   Nombre <span className="text-hops-error">*</span>
                 </label>
                 <input
+                  id="checkout-nombre"
                   value={name}
                   onChange={e => setName(e.target.value)}
                   required
@@ -141,10 +144,11 @@ export default function Checkout() {
                 />
               </div>
               <div>
-                <label className="block text-xs text-hops-muted uppercase tracking-widest mb-1.5">
+                <label htmlFor="checkout-email" className="block text-xs text-hops-muted uppercase tracking-widest mb-1.5">
                   Email <span className="text-hops-error">*</span>
                 </label>
                 <input
+                  id="checkout-email"
                   type="email"
                   value={email}
                   onChange={e => setEmail(e.target.value)}
@@ -154,10 +158,11 @@ export default function Checkout() {
                 />
               </div>
               <div className="sm:col-span-2">
-                <label className="block text-xs text-hops-muted uppercase tracking-widest mb-1.5">
+                <label htmlFor="checkout-whatsapp" className="block text-xs text-hops-muted uppercase tracking-widest mb-1.5">
                   WhatsApp
                 </label>
                 <input
+                  id="checkout-whatsapp"
                   value={phone}
                   onChange={e => setPhone(e.target.value)}
                   className="input-field"
@@ -172,11 +177,12 @@ export default function Checkout() {
             <h2 className="text-sm font-bold uppercase tracking-wider text-hops-white mb-4">
               2. Entrega
             </h2>
-            <div className="flex gap-3 mb-4">
+            <div className="flex gap-3 mb-4" role="group" aria-label="Tipo de entrega">
               {(['pickup', 'delivery'] as const).map(t => (
                 <button
                   key={t}
                   type="button"
+                  aria-pressed={deliveryType === t}
                   onClick={() => setDeliveryType(t)}
                   className={`flex-1 py-3 border rounded-lg text-sm font-bold uppercase tracking-wider transition-all duration-150 ${
                     deliveryType === t
@@ -191,10 +197,11 @@ export default function Checkout() {
 
             {deliveryType === 'delivery' && (
               <div>
-                <label className="block text-xs text-hops-muted uppercase tracking-widest mb-1.5">
+                <label htmlFor="checkout-direccion" className="block text-xs text-hops-muted uppercase tracking-widest mb-1.5">
                   Dirección <span className="text-hops-error">*</span>
                 </label>
                 <input
+                  id="checkout-direccion"
                   value={address}
                   onChange={e => setAddress(e.target.value)}
                   className="input-field"
@@ -210,6 +217,7 @@ export default function Checkout() {
               3. Notas <span className="text-hops-subtle font-normal normal-case tracking-normal">(opcional)</span>
             </h2>
             <textarea
+              aria-label="Notas del pedido"
               value={notes}
               onChange={e => setNotes(e.target.value)}
               rows={3}

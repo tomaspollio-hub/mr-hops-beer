@@ -6,6 +6,7 @@ import Spinner from '@/components/ui/Spinner'
 import { useProducts } from '@/hooks/useProducts'
 import { type ProductCategory } from '@/types'
 import { cn } from '@/lib/utils'
+import { usePageTitle } from '@/hooks/usePageTitle'
 
 const FILTERS: { label: string; value: ProductCategory | 'all' }[] = [
   { label: 'Todos',      value: 'all' },
@@ -16,6 +17,7 @@ const FILTERS: { label: string; value: ProductCategory | 'all' }[] = [
 ]
 
 export default function Products() {
+  usePageTitle('Productos')
   const [params, setParams] = useSearchParams()
   const activeCategory      = (params.get('category') ?? 'all') as ProductCategory | 'all'
   const [search, setSearch] = useState('')
@@ -50,9 +52,10 @@ export default function Products() {
       {/* Búsqueda + filtros en una fila */}
       <div className="flex flex-col sm:flex-row gap-3 mb-10">
         <div className="relative sm:w-64">
-          <Search size={15} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-hops-subtle pointer-events-none" />
+          <Search size={15} aria-hidden="true" className="absolute left-3.5 top-1/2 -translate-y-1/2 text-hops-subtle pointer-events-none" />
           <input
-            type="text"
+            type="search"
+            aria-label="Buscar productos"
             value={search}
             onChange={e => setSearch(e.target.value)}
             placeholder="Buscar..."
