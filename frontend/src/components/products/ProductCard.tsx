@@ -3,6 +3,8 @@ import { ShoppingCart, Package } from 'lucide-react'
 import { type Product } from '@/types'
 import { formatARS } from '@/lib/utils'
 import { useCartStore } from '@/store/cartStore'
+import { getCanStyle } from '@/lib/beerStyles'
+import CanShowcase from './CanShowcase'
 
 const CATEGORY_ACCENT: Record<string, string> = {
   lata:      'border-hops-green',
@@ -15,6 +17,7 @@ const CATEGORY_ACCENT: Record<string, string> = {
 export default function ProductCard({ product }: { product: Product }) {
   const addItem = useCartStore(s => s.addItem)
   const accent = CATEGORY_ACCENT[product.category] ?? 'border-hops-border'
+  const beer   = getCanStyle(product)
 
   return (
     <div
@@ -29,7 +32,9 @@ export default function ProductCard({ product }: { product: Product }) {
     >
       {/* Imagen */}
       <Link to={`/productos/${product.id}`} className="block overflow-hidden relative">
-        {product.image_url ? (
+        {beer ? (
+          <CanShowcase beer={beer} alt={product.name} />
+        ) : product.image_url ? (
           <img
             src={product.image_url}
             alt={product.name}
