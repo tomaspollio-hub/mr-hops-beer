@@ -3,6 +3,26 @@
 @tailwind utilities;
 
 @layer base {
+  /* ── Colores de cada estilo (fichas de lata) ─────────────────────────────
+     Tomados de la etiqueta de cada lata. Ajustar acá cuando se cierre el
+     nuevo branding: las fichas los leen desde src/lib/beerStyles.ts.
+     -ink = color de texto que contrasta sobre ese fondo. */
+  :root {
+    --style-ipa:          #3E6B5B;
+    --style-ipa-ink:      #F4F7F5;
+    --style-apa:          #CFE4EE;
+    --style-apa-ink:      #16181D;
+    --style-golden:       #A89A1F;
+    --style-golden-ink:   #16181D;
+    --style-scotch:       #E2483A;
+    --style-scotch-ink:   #FFF6F2;
+    /* Provisorios: todavía no hay foto de estas latas */
+    --style-brut-ipa:     #E4D3A2;
+    --style-brut-ipa-ink: #16181D;
+    --style-session:      #B9C2CC;
+    --style-session-ink:  #16181D;
+  }
+
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 
   html {

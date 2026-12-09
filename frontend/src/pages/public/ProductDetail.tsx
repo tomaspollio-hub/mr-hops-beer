@@ -5,6 +5,8 @@ import Spinner from '@/components/ui/Spinner'
 import { useProduct } from '@/hooks/useProducts'
 import { useCartStore } from '@/store/cartStore'
 import { formatARS } from '@/lib/utils'
+import { getCanStyle } from '@/lib/beerStyles'
+import CanShowcase from '@/components/products/CanShowcase'
 
 const CATEGORY_LABEL: Record<string, string> = {
   lata: 'Lata', pet: 'PET 1L', pack: 'Pack', barril: 'Barril', accesorio: 'Accesorio',
@@ -42,6 +44,8 @@ export default function ProductDetail() {
     )
   }
 
+  const beer = getCanStyle(product)
+
   return (
     <div className="max-w-5xl mx-auto px-4 py-12">
       <Link
@@ -56,7 +60,9 @@ export default function ProductDetail() {
 
         {/* Imagen */}
         <div className="rounded-xl overflow-hidden bg-hops-card border border-hops-border">
-          {product.image_url ? (
+          {beer ? (
+            <CanShowcase beer={beer} alt={product.name} size="detail" />
+          ) : product.image_url ? (
             <img
               src={product.image_url}
               alt={product.name}
